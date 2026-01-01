@@ -1,0 +1,27 @@
+{
+  "name": "todo-backend",
+  "version": "0.1.0",
+  "description": "Backend API for the Evolution of Todo application",
+  "main": "main.py",
+  "scripts": {
+    "start": "uvicorn src.main:app --reload --host 0.0.0.0 --port 8000",
+    "dev": "uvicorn src.main:app --reload",
+    "test": "pytest tests/"
+  },
+  "keywords": ["todo", "task-management", "api"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "fastapi": "^0.104.1",
+    "uvicorn": "^0.24.0",
+    "sqlmodel": "^0.0.11",
+    "pydantic": "^2.5.0",
+    "python-multipart": "^0.0.6",
+    "neon": "^0.0.1"
+  },
+  "devDependencies": {
+    "pytest": "^7.4.3",
+    "black": "^23.11.0",
+    "flake8": "^6.1.0"
+  }
+}

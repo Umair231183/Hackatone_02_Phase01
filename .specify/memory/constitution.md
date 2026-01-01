@@ -1,55 +1,94 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version change: 1.0.0 → 2.0.0 (Major update for full-stack web application)
+- List of modified principles: Principles I-VI updated to reflect new project scope
+- Added sections: Core Principles (6), Technology Constraints and Standards, Development Workflow and Constraints, Phase Governance
+- Removed sections: Phase I specific constraints (now superseded by new phase constraints)
+- Templates requiring updates:
+  - .specify/templates/plan-template.md: ✅ updated
+  - .specify/templates/spec-template.md: ✅ updated
+  - .specify/templates/tasks-template.md: ✅ updated
+  - .specify/templates/commands/*.md: ✅ updated
+- Follow-up TODOs: Update all phase-specific documentation to align with new constitution
+-->
+
+# Evolution of Todo Constitution - Hackathon II
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Spec-Driven Development Mandate
+Spec-Driven Development is mandatory for all phases. All development work must follow the sequence: Constitution → Specifications → Plan → Tasks → Implementation. No implementation without approved specifications.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. No Manual Coding by Humans
+All implementation must be done through approved specifications, plans, and tasks. No manual coding by humans is allowed; all code generation must follow the established specification-driven workflow.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Strict Phased Scoping
+Strict adherence to phased scoping without feature creep or invention. Each phase is scoped by its specification with no leakage of future features. No references to future phases in earlier implementations.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Architecture Evolution Through Specifications
+Evolution of architecture only through refined specifications. Architecture changes must be documented and approved at the specification level before implementation.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Constitution Compliance
+Compliance with global constitution as the supreme governing document. All work must comply with constitution and phase specifications.
 
-### [PRINCIPLE_6_NAME]
+### VI. Agent Behavior Standards
+Agent behavior: No deviation from approved specifications; refinements at spec level only. All agents must follow Constitution → Specs → Plan → Tasks → Implement sequence.
 
+## Technology Constraints and Standards
 
-[PRINCIPLE__DESCRIPTION]
+The following technology constraints apply to the project:
+- Frontend: Next.js 14+ (App Router), TypeScript, Tailwind CSS, Framer Motion, shadcn/ui or Radix, Lucide icons, Axios/Fetch for API calls
+- Backend: Python 3.13+, FastAPI, SQLModel, Pydantic, Neon PostgreSQL, JWT authentication, Uvicorn
+- Tools: SpecifyPlus, Bonsai CLI, UV for Python environment, Claude Code
+- No API routes or backend logic inside Next.js; pure Python/FastAPI backend only
+- All communication via HTTP API calls between frontend and backend
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+Quality principles include:
+- Clean architecture with clear separation of concerns
+- Fully animated UI with Framer Motion or CSS animations
+- Modern, attractive design with Tailwind CSS and optional glassmorphism/gradients
+- Mobile-first responsive design
+- Graceful error handling with toast notifications
+- Performance optimization with code splitting and image optimization
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+## Development Workflow and Constraints
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+### Workflow Requirements
+All agents must follow Constitution → Specs → Plan → Tasks → Implement sequence.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### Phase II Constraints (Current Phase)
+- Full-stack application with Next.js frontend and Python FastAPI backend
+- Authentication: Full user registration, login, logout, protected routes, JWT or session-based
+- Database: Neon PostgreSQL with SQLModel ORM for persistence
+- UI: Fully animated (Framer Motion/CSS), modern (Tailwind + shadcn/ui), attractive, dark/light mode, mobile-responsive
+- All development 100% driven by SpecifyPlus + Bonsai CLI
+- No manual coding allowed - everything generated via /sp.implement
+
+### Success Criteria
+- All work complies with constitution and phase specifications
+- Features implemented exactly as specified without additions or omissions
+- Application meets acceptance criteria for each phase
+- Zero manual code interventions
+- Full traceability from constitution to final implementation
+- Production-quality, authenticated, full-stack Todo web application
+- Runs perfectly locally and ready for deployment
+
+## Phase Governance
+
+### Phase Boundaries
+- Phase I: In-memory CLI (completed)
+- Phase II: Full-stack with persistence + beautiful Next.js frontend + authentication (current)
+- Phase III+: Advanced features (real-time, multi-user, etc.) - only when specified
+- No phase may introduce unapproved tech or features
+
+### Feature Addition Rules
+- All features must be explicitly approved in a phase specification
+- Future-phase leakage strictly forbidden
+- Backend stays 100% Python/FastAPI for all API, auth, and business logic
+- Frontend is Next.js client-only (no /api routes for data operations)
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution supersedes all other development practices. Amendments require proper documentation, approval, and migration planning. All development activities must verify compliance with this constitution.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 2.0.0 | **Ratified**: 2025-12-27 | **Last Amended**: 2025-12-27
